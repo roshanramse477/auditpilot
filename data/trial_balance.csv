@@ -1,0 +1,16 @@
+account_code,account_name,account_type,normal_balance,debit_inr,credit_inr,net_balance_inr
+1010,Cash & Bank - HDFC Current,Asset,debit,116403436.59,131578484.59,-15175048.00
+1200,Plant & Machinery Additions,Asset,debit,8892739.63,0.00,8892739.63
+1300,IT & Office Equipment,Asset,debit,10476099.34,0.00,10476099.34
+4000,Domestic Component Sales,Revenue,credit,0.00,59606152.02,-59606152.02
+4100,OEM Machining Services,Revenue,credit,0.00,56797284.57,-56797284.57
+5000,Raw Materials & Steel Alloys,COGS,debit,10082769.21,0.00,10082769.21
+5050,Subcontracting & Job Work,COGS,debit,12099671.35,0.00,12099671.35
+5100,Freight & Logistics,Expense,debit,10362886.54,0.00,10362886.54
+5200,Professional & Consulting Fees,Expense,debit,13692363.46,0.00,13692363.46
+5300,Factory Utilities & Power,Expense,debit,11339326.32,0.00,11339326.32
+5400,Software & Cloud Subscriptions,Expense,debit,13153808.87,0.00,13153808.87
+5500,Repairs & Maintenance,Expense,debit,10398005.49,0.00,10398005.49
+5600,Travel & Conveyance,Expense,debit,9996816.97,0.00,9996816.97
+5700,Office Supplies & Stationery,Expense,debit,9878190.69,0.00,9878190.69
+5800,Marketing & Trade Shows,Expense,debit,11350806.72,0.00,11350806.72
