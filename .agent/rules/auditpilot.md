@@ -7,4 +7,4 @@
 - Never read, print or commit .env or any API key.
 - Write a pytest for every tool and run it before saying done.
 - Show a plan first. One phase per task. Small commits.
-- Use model gemini-3.8-flash for every agent.
+- Use model gemini-3.6-flash for every agent.
