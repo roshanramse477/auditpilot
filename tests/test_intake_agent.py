@@ -18,7 +18,7 @@ from tests._scoring import DATA_DIR
 def test_intake_agent_configuration() -> None:
     assert isinstance(intake_agent, LlmAgent)
     assert intake_agent.name == "intake_agent"
-    assert intake_agent.model == "gemini-flash-lite-latest"
+    assert intake_agent.model.model == "gemini-flash-lite-latest"
     assert intake_agent.output_key == "data_profile"
 
     assert len(intake_agent.tools) == 2

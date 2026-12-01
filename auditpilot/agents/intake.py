@@ -6,11 +6,22 @@ from typing import Any
 
 from google.adk.agents import LlmAgent
 from google.adk.agents.context import Context
+from google.adk.models.google_llm import Gemini
+from google.genai import types
 from google.adk.tools.base_tool import BaseTool
 
 from auditpilot.tools import check_trial_balance, load_ledger
 
-MODEL_NAME = "gemini-flash-lite-latest"
+MODEL_NAME = Gemini(
+    model="gemini-flash-lite-latest",
+    retry_options=types.HttpRetryOptions(
+        attempts=6,
+        initial_delay=5,
+        max_delay=60,
+        exp_base=2,
+        http_status_codes=[429, 503],
+    ),
+)
 
 
 def _handle_intake_tool_error(
