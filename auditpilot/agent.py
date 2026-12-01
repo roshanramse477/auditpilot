@@ -24,3 +24,7 @@ audit_lead = SequentialAgent(
 )
 
 root_agent = audit_lead
+
+from auditpilot.callbacks import attach_callbacks  # noqa: E402
+
+root_agent = attach_callbacks(root_agent)
