@@ -31,7 +31,7 @@ Rule: **LLMs reason, code calculates.** Every number comes from a pandas tool, a
 ## Evaluation
 Deterministic tools vs planted anomalies: see `evals/results.md`. Recall is 100% on all 8 anomaly types.
 Duplicate-payment precision reads 50% at entry level because the test flags both entries of each pair.
-The full LLM pipeline evaluation (`python -m evals.run_e2e 3`) is limited by Gemini free-tier quota.
+End-to-end (full LLM pipeline, 1 run): 100% recall on all 8 anomaly types, 81% entry-level precision, memo number check passed. Variance over multiple runs is not measured yet (`python -m evals.run_e2e 3`, limited by Gemini free-tier quota).
 
 ## How to run
 ```
