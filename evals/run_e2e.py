@@ -7,7 +7,11 @@ import time
 from pathlib import Path
 
 import pandas as pd
-from google.adk.runners import InMemoryRunner
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent.parent / "auditpilot" / ".env")
+
+from google.adk.runners import InMemoryRunner  # noqa: E402
 from google.genai import types
 
 from auditpilot.agent import root_agent
