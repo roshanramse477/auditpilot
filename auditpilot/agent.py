@@ -1,7 +1,7 @@
 """Root ADK entry point for AuditPilot.
 
 Pipeline (fixed order, no LLM deciding the sequence):
-intake_agent -> specialists (parallel). Later phases append risk, skeptic, report.
+intake_agent -> specialists -> risk_agent. Later phases append skeptic and report.
 """
 
 from __future__ import annotations
@@ -9,15 +9,16 @@ from __future__ import annotations
 from google.adk.agents import SequentialAgent
 
 from auditpilot.agents.intake import intake_agent
+from auditpilot.agents.risk import risk_agent
 from auditpilot.agents.specialists import specialists
 
 audit_lead = SequentialAgent(
     name="audit_lead",
     description=(
-        "Lead AuditPilot pipeline: validates data with intake_agent first, "
-        "then runs the anomaly, vendor and ratio specialists in parallel."
+        "Lead AuditPilot pipeline: validates data first, runs the specialists, "
+        "then scores and ranks the findings."
     ),
-    sub_agents=[intake_agent, specialists],
+    sub_agents=[intake_agent, specialists, risk_agent],
 )
 
 root_agent = audit_lead

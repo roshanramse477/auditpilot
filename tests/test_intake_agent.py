@@ -44,7 +44,7 @@ def test_audit_lead_root_agent_configuration() -> None:
     assert root_agent is audit_lead
     assert isinstance(audit_lead, SequentialAgent)
     assert audit_lead.name == "audit_lead"
-    assert [a.name for a in audit_lead.sub_agents] == ["intake_agent", "specialists"]
+    assert [a.name for a in audit_lead.sub_agents] == ["intake_agent", "specialists", "risk_agent"]
     assert audit_lead.sub_agents[0] is intake_agent
 
 
