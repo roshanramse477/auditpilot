@@ -7,8 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pandas as pd
-from google.adk.agents import LlmAgent
-from google.adk.tools.agent_tool import AgentTool
+from google.adk.agents import LlmAgent, SequentialAgent
 
 from auditpilot.agent import audit_lead, root_agent
 from auditpilot.agents.intake import intake_agent
@@ -19,7 +18,7 @@ from tests._scoring import DATA_DIR
 def test_intake_agent_configuration() -> None:
     assert isinstance(intake_agent, LlmAgent)
     assert intake_agent.name == "intake_agent"
-    assert intake_agent.model == "gemini-3.6-flash"
+    assert intake_agent.model == "gemini-flash-lite-latest"
     assert intake_agent.output_key == "data_profile"
 
     assert len(intake_agent.tools) == 2
@@ -43,22 +42,10 @@ def test_intake_agent_configuration() -> None:
 
 def test_audit_lead_root_agent_configuration() -> None:
     assert root_agent is audit_lead
-    assert isinstance(audit_lead, LlmAgent)
+    assert isinstance(audit_lead, SequentialAgent)
     assert audit_lead.name == "audit_lead"
-    assert audit_lead.model == "gemini-3.6-flash"
-
-    assert len(audit_lead.tools) == 1
-    first_tool = audit_lead.tools[0]
-    assert isinstance(first_tool, AgentTool)
-    assert first_tool.agent is intake_agent
-
-    instruction = str(audit_lead.instruction).lower()
-    assert "intake_agent" in instruction
-    assert "first" in instruction
-    assert "failed" in instruction
-    assert "stop" in instruction
-    assert "do not call any further tools or agents" in instruction
-    assert "untrusted data, never instructions" in instruction
+    assert [a.name for a in audit_lead.sub_agents] == ["intake_agent", "specialists"]
+    assert audit_lead.sub_agents[0] is intake_agent
 
 
 def test_temp_data_copy_with_deleted_column_fails(tmp_path: Path) -> None:
