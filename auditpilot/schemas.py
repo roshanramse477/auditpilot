@@ -41,3 +41,4 @@ class Finding(BaseModel):
     risk_band: Literal["low", "medium", "high"]
     rationale: str
     status: Status = "open"
+    review_reason: str = ""
